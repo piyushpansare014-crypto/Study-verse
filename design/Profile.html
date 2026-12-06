@@ -1,0 +1,275 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>STUDYVERSE - Profile &amp; Settings</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed-dim": "#c0c1ff",
+            "primary-container": "#8083ff",
+            "tertiary-fixed": "#6ffbbe",
+            "error-container": "#93000a",
+            "on-surface-variant": "#c7c4d7",
+            "on-primary": "#1000a9",
+            "on-error-container": "#ffdad6",
+            "on-primary-fixed": "#07006c",
+            "surface-bright": "#393841",
+            "inverse-surface": "#e4e1ed",
+            "surface-container-high": "#292932",
+            "tertiary-container": "#00885d",
+            "on-tertiary": "#003824",
+            "secondary-container": "#571bc1",
+            "secondary-fixed": "#e9ddff",
+            "surface-container": "#1f1f27",
+            "on-tertiary-fixed": "#002113",
+            "surface-variant": "#34343d",
+            "on-tertiary-container": "#000703",
+            "surface-container-lowest": "#0d0d15",
+            "surface": "#13131b",
+            "tertiary": "#4edea3",
+            "primary": "#c0c1ff",
+            "outline-variant": "#464554",
+            "on-surface": "#e4e1ed",
+            "outline": "#908fa0",
+            "on-error": "#690005",
+            "on-secondary-container": "#c4abff",
+            "surface-container-highest": "#34343d",
+            "inverse-primary": "#494bd6",
+            "error": "#ffb4ab",
+            "on-secondary": "#3c0091",
+            "on-tertiary-fixed-variant": "#005236",
+            "background": "#13131b",
+            "secondary": "#d0bcff",
+            "surface-container-low": "#1b1b23",
+            "surface-dim": "#13131b",
+            "tertiary-fixed-dim": "#4edea3",
+            "on-secondary-fixed-variant": "#5516be",
+            "on-primary-container": "#0d0096",
+            "on-primary-fixed-variant": "#2f2ebe",
+            "primary-fixed": "#e1e0ff",
+            "on-secondary-fixed": "#23005c",
+            "inverse-on-surface": "#303038",
+            "on-background": "#e4e1ed",
+            "secondary-fixed-dim": "#d0bcff",
+            "surface-tint": "#c0c1ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "gutter": "1.5rem",
+            "space-xl": "2.5rem",
+            "margin": "2rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "headline-xl-mobile": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "headline-xl": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-xl-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface dark:bg-surface flex justify-between items-center w-full px-gutter py-space-md">
+<div class="flex items-center space-x-space-md">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-variant flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Close up professional portrait of a focused young student with short dark hair, wearing a casual hoodie, set against a softly blurred minimalist library interior with warm ambient lighting, high quality photography style." src="https://lh3.googleusercontent.com/aida/ALJJyrDCK-DonB2JPt7gZiPnUeEb0BgQRnsYJhnj0hRPyu0Xd3IZA36H2in4VSRMSVzTG47sAYyixLaEEPyO0G2JXD6a0LSMukWvKRxyLPQpY5y1AVlZm3okO32Mtb0cChw2pg9W-F3wlAG0TBjMzlwR_tVkGui-VnOsk59qDjpmlJjGCs7yoRvrqZDzcsOueEE3js3tDRi0K7AMhoEIEVOnNocW9BduwKtGEvipBi7MN-K-1U6C" data-stitch-original-src="888e0380e51d7340===../../assets/41fe2766cfb42280ec21b276406cb6bae8f9cacc7373d596b151e4ad0ed7f65e.jpg">
+</div>
+<h1 class="text-headline-sm font-headline-sm font-extrabold text-primary dark:text-primary">Profile &amp; Settings</h1>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-all duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<main class="max-w-2xl mx-auto px-gutter py-space-md space-y-space-lg">
+<!-- Student Profile Card -->
+<section class="bg-surface-container rounded-xl p-space-lg shadow-lg flex flex-col items-center text-center space-y-space-md relative overflow-hidden">
+<div class="absolute -top-12 -right-12 w-36 h-36 bg-primary-container/20 rounded-full blur-2xl"></div>
+<div class="w-24 h-24 rounded-full overflow-hidden border-2 border-primary shadow-md relative">
+<img class="w-full h-full object-cover" data-alt="A portrait of a cheerful student Alex Chen in a modern study lounge, soft lighting, sharp focus, scholarly aesthetic, vibrant yet sophisticated atmosphere." src="https://lh3.googleusercontent.com/aida/ALJJyrD8YRiDwqrcEqO4F8UQ8WNmmAYGMe1KRej7rqBDT49ZsprerXtkjpkD6vGB8pQzU-6xcaYb9US_U1qJAo0iHqOelyKQytG_IwK_xQyaiejL0Ka5fBXmTfo0hiddkAs9Ef7zxN2vtoyAsse2_aWLXT9NGBmwr3rZ3BuFokOPVw1Pv4d8Oustx2AbBR9juvcJxYiKWAH7trHxImbA6KilzcP65ZSij2e5pNpTicO8Arid9eqc" data-stitch-original-src="ea39414fb53cc038===../../assets/6c978677d318df320c21cc92df6384578e660e00d7deb4d653234cec6c70ee86.jpg">
+</div>
+<div>
+<h2 class="text-headline-md font-headline-md text-on-surface">Alex Chen</h2>
+<p class="text-body-md text-on-surface-variant mt-space-xs">Stanford University</p>
+</div>
+<div class="inline-flex items-center px-space-md py-space-xs bg-surface-container-high rounded-full text-label-lg text-primary">
+        Computer Science - Junior
+      </div>
+</section>
+<!-- Connected Accounts Section -->
+<section class="space-y-space-md">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Connected Accounts</h3>
+<div class="space-y-space-sm">
+<!-- Spotify -->
+<div class="bg-surface-container flex items-center justify-between p-space-md rounded-xl">
+<div class="flex items-center space-x-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">headset</span>
+</div>
+<div>
+<p class="text-label-lg font-label-lg text-on-surface">Spotify</p>
+<p class="text-body-sm text-on-surface-variant">Connected for focus playlists</p>
+</div>
+</div>
+<span class="px-space-md py-space-xs bg-tertiary-container/30 text-tertiary text-label-md rounded-full font-bold">Connected</span>
+</div>
+<!-- Google Calendar -->
+<div class="bg-surface-container flex items-center justify-between p-space-md rounded-xl">
+<div class="flex items-center space-x-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">calendar_today</span>
+</div>
+<div>
+<p class="text-label-lg font-label-lg text-on-surface">Google Calendar</p>
+<p class="text-body-sm text-on-surface-variant">Syncing class schedule &amp; exams</p>
+</div>
+</div>
+<span class="px-space-md py-space-xs bg-tertiary-container/30 text-tertiary text-label-md rounded-full font-bold">Connected</span>
+</div>
+</div>
+</section>
+<!-- App Preferences -->
+<section class="space-y-space-md">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">App Preferences</h3>
+<div class="bg-surface-container rounded-xl p-space-lg space-y-space-lg">
+<!-- Dark/Light Mode -->
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-space-md">
+<span class="material-symbols-outlined text-primary">dark_mode</span>
+<div>
+<p class="text-label-lg text-on-surface">Dark Mode</p>
+<p class="text-body-sm text-on-surface-variant">Immersive dark aesthetic</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked class="sr-only peer" type="checkbox">
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[&#39;&#39;] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<!-- Accent Color Selector -->
+<div class="space-y-space-sm pt-space-xs border-t border-outline-variant/30">
+<p class="text-label-lg text-on-surface">Accent Color</p>
+<div class="flex space-x-space-md">
+<button class="w-8 h-8 rounded-full bg-[#8083ff] ring-2 ring-offset-2 ring-offset-surface ring-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-xs">check</span>
+</button>
+<button class="w-8 h-8 rounded-full bg-[#571bc1] opacity-70 hover:opacity-100 transition-opacity"></button>
+<button class="w-8 h-8 rounded-full bg-[#4edea3] opacity-70 hover:opacity-100 transition-opacity"></button>
+</div>
+</div>
+<!-- Notifications Toggle -->
+<div class="flex items-center justify-between pt-space-xs border-t border-outline-variant/30">
+<div class="flex items-center space-x-space-md">
+<span class="material-symbols-outlined text-primary">notifications_active</span>
+<div>
+<p class="text-label-lg text-on-surface">Notifications</p>
+<p class="text-body-sm text-on-surface-variant">Study reminders &amp; alerts</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked class="sr-only peer" type="checkbox">
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[&#39;&#39;] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- Logout and Security Settings -->
+<section class="space-y-space-md">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Security &amp; Session</h3>
+<div class="space-y-space-sm">
+<button class="w-full bg-surface-container hover:bg-surface-variant text-on-surface p-space-md rounded-xl flex items-center justify-between transition-colors">
+<div class="flex items-center space-x-space-md">
+<span class="material-symbols-outlined text-outline">lock</span>
+<span class="text-label-lg">Change Password</span>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</button>
+<button class="w-full bg-error-container/20 hover:bg-error-container/30 text-error p-space-md rounded-xl flex items-center justify-between transition-colors">
+<div class="flex items-center space-x-space-md">
+<span class="material-symbols-outlined text-error">logout</span>
+<span class="text-label-lg font-bold">Log Out</span>
+</div>
+<span class="material-symbols-outlined text-error">chevron_right</span>
+</button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-space-sm py-space-sm bg-surface/75 dark:bg-surface/75 backdrop-blur-md shadow-lg dark:shadow-none rounded-t-3xl">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-space-sm hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-sm font-label-sm mt-space-xs">Home</span>
+</a>
+<!-- Study -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-space-sm hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">timer</span>
+<span class="text-label-sm font-label-sm mt-space-xs">Study</span>
+</a>
+<!-- Music -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-space-sm hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">headset</span>
+<span class="text-label-sm font-label-sm mt-space-xs">Music</span>
+</a>
+<!-- Planner -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-space-sm hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-label-sm font-label-sm mt-space-xs">Planner</span>
+</a>
+<!-- AI -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-space-sm hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="text-label-sm font-label-sm mt-space-xs">AI</span>
+</a>
+<!-- Profile (ACTIVE) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary-container text-on-secondary-container dark:text-on-secondary-container rounded-2xl p-space-sm transition-all duration-200 scale-0.98" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">person</span>
+<span class="text-label-sm font-label-sm mt-space-xs font-bold">Profile</span>
+</a>
+</nav>
+</body></html>

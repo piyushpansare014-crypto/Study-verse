@@ -1,0 +1,6 @@
+{
+  "name": "STUDYVERSE",
+  "description": "All-in-one student study management hub with daily dashboard, Pomodoro focus timer, subject tracker, study music player, daily planner, and AI study assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

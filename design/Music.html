@@ -1,0 +1,330 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>STUDYVERSE - Music Library</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed-dim": "#c0c1ff",
+            "primary-container": "#8083ff",
+            "tertiary-fixed": "#6ffbbe",
+            "error-container": "#93000a",
+            "on-surface-variant": "#c7c4d7",
+            "on-primary": "#1000a9",
+            "on-error-container": "#ffdad6",
+            "on-primary-fixed": "#07006c",
+            "surface-bright": "#393841",
+            "inverse-surface": "#e4e1ed",
+            "surface-container-high": "#292932",
+            "tertiary-container": "#00885d",
+            "on-tertiary": "#003824",
+            "secondary-container": "#571bc1",
+            "secondary-fixed": "#e9ddff",
+            "surface-container": "#1f1f27",
+            "on-tertiary-fixed": "#002113",
+            "surface-variant": "#34343d",
+            "on-tertiary-container": "#000703",
+            "surface-container-lowest": "#0d0d15",
+            "surface": "#13131b",
+            "tertiary": "#4edea3",
+            "primary": "#c0c1ff",
+            "outline-variant": "#464554",
+            "on-surface": "#e4e1ed",
+            "outline": "#908fa0",
+            "on-error": "#690005",
+            "on-secondary-container": "#c4abff",
+            "surface-container-highest": "#34343d",
+            "inverse-primary": "#494bd6",
+            "error": "#ffb4ab",
+            "on-secondary": "#3c0091",
+            "on-tertiary-fixed-variant": "#005236",
+            "background": "#13131b",
+            "secondary": "#d0bcff",
+            "surface-container-low": "#1b1b23",
+            "surface-dim": "#13131b",
+            "tertiary-fixed-dim": "#4edea3",
+            "on-secondary-fixed-variant": "#5516be",
+            "on-primary-container": "#0d0096",
+            "on-primary-fixed-variant": "#2f2ebe",
+            "primary-fixed": "#e1e0ff",
+            "on-secondary-fixed": "#23005c",
+            "inverse-on-surface": "#303038",
+            "on-background": "#e4e1ed",
+            "secondary-fixed-dim": "#d0bcff",
+            "surface-tint": "#c0c1ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "gutter": "1.5rem",
+            "space-xl": "2.5rem",
+            "margin": "2rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "headline-xl-mobile": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "headline-xl": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+            "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+            "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+            "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "headline-xl-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+            "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+            "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+            "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md antialiased selection:bg-primary-container selection:on-primary-container min-h-screen flex flex-col pb-36">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface sticky top-0 z-40 flex justify-between items-center w-full px-gutter py-space-md">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden flex items-center justify-center border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A detailed portrait of a focused student with modern glasses, soft warm lighting, minimalist academic study room background, high-end digital art style in deep indigo and vibrant purple hues." src="https://lh3.googleusercontent.com/aida/ALJJyrATmmnZ-uh2h_UHnf9e_pIPfvN-BrpvapCTYu1TlNI6pC-bMrmZJ2VTGkW4rrJVNtKwyRR4QS6C3xDvSUS0Pz6lsT8XyzImKGvN8nWc5uDVTZcFPLvzIn1UVIIF0p0Z9QXv7XnJ2b28I__qR8iy2_AiZ8QiDq-ednyDpq8qQISkw0be_y5fUR6qRYxPZqyX2Ufwm0ntYIu7eNBWaRP7r5OU-Vg1q6eT7PjGBCZxCeLqDg2lVg" data-stitch-original-src="dcbc1509db9be8aa===../../assets/2d347b28bb75c69b46e30d32e03f3d33051a502e1237f0b0f5f29a601118f8f8.jpg">
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Music Library</p>
+<h1 class="text-headline-sm font-headline-sm text-primary dark:text-primary">Universal Hub</h1>
+</div>
+</div>
+<div class="flex items-center space-x-2">
+<button class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-gutter py-space-md space-y-space-lg max-w-4xl mx-auto w-full">
+<!-- Connected Accounts Status Banner -->
+<div class="bg-surface-container-low rounded-xl p-space-md border border-outline-variant flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md">
+<div class="flex items-center space-x-space-md">
+<div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">hub</span>
+</div>
+<div>
+<h2 class="text-label-lg font-label-lg text-on-surface font-bold">Connected Platforms</h2>
+<p class="text-body-sm text-on-surface-variant">Spotify &amp; Apple Music linked via OAuth</p>
+</div>
+</div>
+<div class="flex items-center space-x-space-sm w-full sm:w-auto">
+<span class="inline-flex items-center px-space-sm py-space-xs rounded-full bg-tertiary-container text-on-tertiary text-label-sm font-label-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary mr-1 animate-pulse"></span>
+          Synced
+        </span>
+<button class="px-space-md py-space-xs rounded-lg bg-surface-container-high hover:bg-surface-variant text-label-md font-label-md text-primary transition-all">
+          Manage
+        </button>
+</div>
+</div>
+<!-- Platform Selector Tabs -->
+<div class="flex items-center space-x-space-sm overflow-x-auto pb-space-xs scrollbar-none">
+<button class="px-space-lg py-space-sm rounded-xl bg-primary-container text-on-primary-container text-label-lg font-label-lg font-bold flex items-center space-x-2 shrink-0 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">radio</span>
+<span>Spotify</span>
+</button>
+<button class="px-space-lg py-space-sm rounded-xl bg-surface-container-low text-on-surface-variant text-label-lg font-label-lg hover:bg-surface-variant hover:text-on-surface flex items-center space-x-2 shrink-0 transition-all">
+<span class="material-symbols-outlined">queue_music</span>
+<span>Apple Music</span>
+</button>
+<button class="px-space-lg py-space-sm rounded-xl bg-surface-container-low text-on-surface-variant text-label-lg font-label-lg hover:bg-surface-variant hover:text-on-surface flex items-center space-x-2 shrink-0 transition-all">
+<span class="material-symbols-outlined">smart_display</span>
+<span>YouTube Music</span>
+</button>
+<button class="px-space-lg py-space-sm rounded-xl bg-surface-container-low text-on-surface-variant text-label-lg font-label-lg hover:bg-surface-variant hover:text-on-surface flex items-center space-x-2 shrink-0 transition-all">
+<span class="material-symbols-outlined">headphones</span>
+<span>SoundCloud</span>
+</button>
+</div>
+<!-- Search Bar & Filters -->
+<div class="space-y-space-md">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-xl pl-12 pr-4 py-3 text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary transition-all" placeholder="Search study playlists, ambient tracks, artists..." type="text">
+</div>
+<!-- Genre & Mood Chips -->
+<div class="flex items-center space-x-space-sm overflow-x-auto pb-space-xs">
+<button class="px-space-md py-space-xs rounded-full bg-secondary-container text-on-secondary-container text-label-md font-label-md font-bold shrink-0">
+          All Genres
+        </button>
+<button class="px-space-md py-space-xs rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface text-label-md font-label-md shrink-0 border border-outline-variant">
+          Lofi
+        </button>
+<button class="px-space-md py-space-xs rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface text-label-md font-label-md shrink-0 border border-outline-variant">
+          Focus
+        </button>
+<button class="px-space-md py-space-xs rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface text-label-md font-label-md shrink-0 border border-outline-variant">
+          Ambient
+        </button>
+<button class="px-space-md py-space-xs rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface text-label-md font-label-md shrink-0 border border-outline-variant">
+          Classical
+        </button>
+<button class="px-space-md py-space-xs rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface text-label-md font-label-md shrink-0 border border-outline-variant">
+          Binaural Beats
+        </button>
+</div>
+</div>
+<!-- Recently Played Study Playlists -->
+<section class="space-y-space-md">
+<div class="flex items-center justify-between">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Recently Played Study Playlists</h2>
+<a class="text-label-lg font-label-lg text-primary hover:underline" href="#">See All</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-space-md">
+<!-- Playlist Card 1 -->
+<div class="bg-surface-container-low rounded-xl p-space-md border border-outline-variant hover:border-primary transition-all group cursor-pointer">
+<div class="relative aspect-square rounded-lg overflow-hidden mb-space-md">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Abstract minimalist digital artwork featuring soft indigo and emerald glowing geometric waves against a dark background, representing deep focus and study flow state." src="https://lh3.googleusercontent.com/aida/ALJJyrAywVUy3UFokRaYrtR6Fgo-c7BnfNX6WsupBkeJp1yJ5de1-oZ0J2QFocP7hiOVGo7LekCirqEau44SFoGyQcR6pSf685zh4S-mljllUacFTv0-cz-pWJF8T2_GsURVkZzVfjbSfhVDg2ZGOTIbzUpm20ygtVJ6N7_kQMsAsaFNhzM04VOL7KmFjW5iNJxcJFRuyP7lCQig2KwvIAP3wqKeO3eCauHSpPgBFACtfuyDpTxdLA" data-stitch-original-src="64827804398ad1b7===../../assets/df0ccb2d9f474d5e95086cb10a2edd847b61bfdce338e9ddff1f24e20fadab0f.jpg">
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+</div>
+</div>
+<span class="absolute bottom-2 right-2 px-2 py-1 rounded bg-black/60 backdrop-blur-md text-label-sm text-white">2h 45m</span>
+</div>
+<h3 class="text-label-lg font-label-lg text-on-surface font-bold truncate">Deep Focus Lofi Beats</h3>
+<p class="text-body-sm text-on-surface-variant truncate">Spotify • 48 tracks</p>
+</div>
+<!-- Playlist Card 2 -->
+<div class="bg-surface-container-low rounded-xl p-space-md border border-outline-variant hover:border-primary transition-all group cursor-pointer">
+<div class="relative aspect-square rounded-lg overflow-hidden mb-space-md">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Surreal minimalist library interior with glowing neon lines, soft ambient purple and teal lighting, high academic productivity aesthetic." src="https://lh3.googleusercontent.com/aida/ALJJyrBlZ_TWdasr2Rs85FT6ksv0GL6fxEln-cAAEr1gZR9hL7_WbwPoP5I_uGt4j7BKHKljhv308fUExEjhBqU8kCPAeA9OxTST-37RNRj0z4aPVUsIp8Zm7whtFUtc9IaqoRn-zOjzFF1TICZCZWiBGdOUPR6eeRgkLYVntS6wrraq9-z8JfXrQ2mOz4Dh1EsnB8uTIjOXqjUbgIezSjTEq13lvHAVTh_A0cKufP45mF_g9G6geg" data-stitch-original-src="9c21e3eff98514ac===../../assets/8829c7fc500192580a0891df5fc955bafc6c8e870c0cb16b7f66e7b9f246d9fa.jpg">
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+</div>
+</div>
+<span class="absolute bottom-2 right-2 px-2 py-1 rounded bg-black/60 backdrop-blur-md text-label-sm text-white">1h 20m</span>
+</div>
+<h3 class="text-label-lg font-label-lg text-on-surface font-bold truncate">Ambient Cinematic Study</h3>
+<p class="text-body-sm text-on-surface-variant truncate">Apple Music • 24 tracks</p>
+</div>
+<!-- Playlist Card 3 -->
+<div class="bg-surface-container-low rounded-xl p-space-md border border-outline-variant hover:border-primary transition-all group cursor-pointer">
+<div class="relative aspect-square rounded-lg overflow-hidden mb-space-md">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Calming organic fluid textures in dark emerald and deep navy blue tones, designed for cognitive enhancement and memory retention." src="https://lh3.googleusercontent.com/aida/ALJJyrA6R5AUzenqpzgCw64yHdETWhLd94NhjmnPRY9ty-7jRzEMqZQ5hldUEJBZADmJLTsIMlUd-OBUhQ-VG4AnJyrkoejtTbGZ4hpqqTdTw8W96j6fQai5c8VnjcTtJeksH_7VlrZ1phIYFSA87oVM-Q7xVkalHLntmiLCXV6IUN3TG21HmwBxDOy7OHoPIWL2IRXUsmXwes27AKDuZH_XBDeQZxv_kJp1WzJykVswYOCK2qnsNQ" data-stitch-original-src="6fb03e2fc2ba143a===../../assets/721c343d8a6041952508f1cde21105cad24b35f741fe769fc77dbbed864a10cd.jpg">
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+</div>
+</div>
+<span class="absolute bottom-2 right-2 px-2 py-1 rounded bg-black/60 backdrop-blur-md text-label-sm text-white">3h 10m</span>
+</div>
+<h3 class="text-label-lg font-label-lg text-on-surface font-bold truncate">Brainwave Alpha Focus</h3>
+<p class="text-body-sm text-on-surface-variant truncate">YouTube Music • 60 tracks</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Interactive Player Dock (Sticky above Bottom Nav) -->
+<div class="fixed bottom-20 left-0 w-full px-gutter z-40 max-w-4xl mx-auto right-0">
+<div class="bg-surface/85 dark:bg-surface/85 backdrop-blur-xl border border-outline-variant rounded-2xl p-space-md shadow-2xl flex flex-col space-y-3">
+<!-- Progress Bar -->
+<div class="w-full bg-surface-variant h-1.5 rounded-full overflow-hidden cursor-pointer relative">
+<div class="bg-primary h-full w-1/3 rounded-full"></div>
+</div>
+<!-- Player Controls Layout -->
+<div class="flex items-center justify-between">
+<!-- Current Track Info -->
+<div class="flex items-center space-x-3 w-1/3">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Mini album artwork featuring abstract gradients of indigo and violet, clean modern aesthetic." src="https://lh3.googleusercontent.com/aida/ALJJyrCzkjxTkCYqpVOIFzPEwAsCwhA8lsrLVGV7J0PuXhWnEzhV_wahzo70L46-YY4TsdwGw3YX4dYOK7BirYbIffvWkHi9dycFG0tD6mmv9Fqf5f8P9wiL0-8EKBUEYVxdRiJ5giYsbao2_hie1teewDHYvgImT-1BN8ziFjWYjwpMyuW9MrpzBOMOn7OFEb3qB5VE1vn9MFZnHqsvwh3v2kwU237Rp1sfr-uRprlpTOqezavBag" data-stitch-original-src="774d242e74aa43c1===../../assets/14ac6be7d3ac3b459dd0997caf456d007a4a8cb1f1568896ace230468435075e.jpg">
+</div>
+<div class="overflow-hidden">
+<h4 class="text-label-lg font-label-lg text-on-surface font-bold truncate">Midnight Coffee &amp; Code</h4>
+<p class="text-body-sm text-on-surface-variant truncate">StudyLofi • Spotify</p>
+</div>
+</div>
+<!-- Center Controls -->
+<div class="flex items-center space-x-space-md">
+<button class="text-on-surface-variant hover:text-on-surface transition-all">
+<span class="material-symbols-outlined">shuffle</span>
+</button>
+<button class="text-on-surface hover:text-primary transition-all">
+<span class="material-symbols-outlined text-2xl">skip_previous</span>
+</button>
+<button class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center hover:scale-105 transition-all shadow-lg">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: &#39;FILL&#39; 1;">pause</span>
+</button>
+<button class="text-on-surface hover:text-primary transition-all">
+<span class="material-symbols-outlined text-2xl">skip_next</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface transition-all">
+<span class="material-symbols-outlined">repeat</span>
+</button>
+</div>
+<!-- Volume / Extras -->
+<div class="hidden sm:flex items-center space-x-3 w-1/3 justify-end text-on-surface-variant">
+<span class="material-symbols-outlined">volume_up</span>
+<div class="w-24 bg-surface-variant h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-3/4 rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-space-sm py-space-sm bg-surface/75 dark:bg-surface/75 backdrop-blur-md shadow-lg dark:shadow-none rounded-t-3xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-space-sm hover:text-on-surface dark:hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-sm font-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-space-sm hover:text-on-surface dark:hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined">timer</span>
+<span class="text-label-sm font-label-sm mt-1">Study</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary-container text-on-secondary-container dark:text-on-secondary-container rounded-2xl p-space-sm hover:text-on-surface dark:hover:text-on-surface transition-all scale-0.98" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">headset</span>
+<span class="text-label-sm font-label-sm mt-1 font-bold">Music</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-space-sm hover:text-on-surface dark:hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-label-sm font-label-sm mt-1">Planner</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-space-sm hover:text-on-surface dark:hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="text-label-sm font-label-sm mt-1">AI</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-space-sm hover:text-on-surface dark:hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-sm font-label-sm mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>STUDYVERSE - Home Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed-dim": "#c0c1ff",
+            "primary-container": "#8083ff",
+            "tertiary-fixed": "#6ffbbe",
+            "error-container": "#93000a",
+            "on-surface-variant": "#c7c4d7",
+            "on-primary": "#1000a9",
+            "on-error-container": "#ffdad6",
+            "on-primary-fixed": "#07006c",
+            "surface-bright": "#393841",
+            "inverse-surface": "#e4e1ed",
+            "surface-container-high": "#292932",
+            "tertiary-container": "#00885d",
+            "on-tertiary": "#003824",
+            "secondary-container": "#571bc1",
+            "secondary-fixed": "#e9ddff",
+            "surface-container": "#1f1f27",
+            "on-tertiary-fixed": "#002113",
+            "surface-variant": "#34343d",
+            "on-tertiary-container": "#000703",
+            "surface-container-lowest": "#0d0d15",
+            "surface": "#13131b",
+            "tertiary": "#4edea3",
+            "primary": "#c0c1ff",
+            "outline-variant": "#464554",
+            "on-surface": "#e4e1ed",
+            "outline": "#908fa0",
+            "on-error": "#690005",
+            "on-secondary-container": "#c4abff",
+            "surface-container-highest": "#34343d",
+            "inverse-primary": "#494bd6",
+            "error": "#ffb4ab",
+            "on-secondary": "#3c0091",
+            "on-tertiary-fixed-variant": "#005236",
+            "background": "#13131b",
+            "secondary": "#d0bcff",
+            "surface-container-low": "#1b1b23",
+            "surface-dim": "#13131b",
+            "tertiary-fixed-dim": "#4edea3",
+            "on-secondary-fixed-variant": "#5516be",
+            "on-primary-container": "#0d0096",
+            "on-primary-fixed-variant": "#2f2ebe",
+            "primary-fixed": "#e1e0ff",
+            "on-secondary-fixed": "#23005c",
+            "inverse-on-surface": "#303038",
+            "on-background": "#e4e1ed",
+            "secondary-fixed-dim": "#d0bcff",
+            "surface-tint": "#c0c1ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "gutter": "1.5rem",
+            "space-xl": "2.5rem",
+            "margin": "2rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "headline-xl-mobile": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "headline-xl": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-xl-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container pb-28">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface dark:bg-surface flex justify-between items-center w-full px-gutter py-space-md">
+<div class="flex items-center space-x-space-md">
+<div class="relative w-10 h-10 rounded-full overflow-hidden bg-surface-variant flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="A detailed professional portrait photo of a young student with a friendly smile, warm lighting, modern academic aesthetic, deep indigo background tones, high resolution." src="https://lh3.googleusercontent.com/aida/ALJJyrDHDIETHG584Y7rh34mby6lVdwPet0AUZqYhdsMTqmEQ1ca8GGC0hox0sK9xyqKiwWMlc0QBfka0yIcSa_AlNfS1Fw5hIbxP52aCqqtfJUOHBiEsyWIIe9J3xhxe0d1TmLsxO0Npyhbs5PBmtdBgUxsCArDVW9Agg1f0gV-wGk90yoKKrlUR6k_qHuo2zEjMorT-FbYEo64AXouqJqVtZrdQe4qxd_0cTh-0j47Ub-yEBcxGQ" data-stitch-original-src="a8fb7443a85c3b38===../../assets/90b6a2282110654ac509f1d7f31c23f6143378d86d54475597f3116b7c2481ee.jpg">
+</div>
+<div>
+<h1 class="text-headline-sm font-headline-sm text-primary dark:text-primary">Good morning, Alex</h1>
+<p class="text-body-sm text-on-surface-variant">Ready for today&#39;s goals?</p>
+</div>
+</div>
+<button aria-label="Notifications" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-variant transition-all duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="px-gutter pt-space-md space-y-space-lg max-w-xl mx-auto">
+<!-- Weather & Motivation Banner -->
+<section class="bg-surface-container rounded-xl p-space-lg relative overflow-hidden flex flex-col justify-between shadow-lg">
+<div class="absolute -right-10 -bottom-10 w-32 h-32 bg-primary-container/10 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex justify-between items-start mb-space-md">
+<div class="flex items-center space-x-space-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-tertiary">wb_sunny</span>
+<span class="text-label-lg">22°C • Partly Cloudy</span>
+</div>
+<span class="text-label-sm px-space-sm py-space-xs rounded-full bg-surface-variant text-on-surface-variant">Campus vibe</span>
+</div>
+<blockquote class="text-body-lg font-headline-sm text-on-surface italic">
+        &#34;Small progress each day adds up to big results&#34;
+      </blockquote>
+</section>
+<!-- Daily Study Progress -->
+<section class="bg-surface-container rounded-xl p-space-lg flex items-center justify-between shadow-lg">
+<div class="space-y-space-xs">
+<span class="text-label-md text-on-surface-variant uppercase tracking-wider">Daily Goal</span>
+<h2 class="text-headline-md text-on-surface">4.5 hrs <span class="text-body-md text-on-surface-variant">/ 6 hrs</span></h2>
+<p class="text-body-sm text-tertiary flex items-center space-x-1">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span>75% completed today</span>
+</p>
+</div>
+<!-- Circular Progress Ring representation -->
+<div class="relative w-20 h-20 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+<path class="text-surface-variant" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-primary-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="75, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<div class="absolute text-label-lg font-headline-sm text-on-surface">75%</div>
+</div>
+</section>
+<!-- Today's Timetable -->
+<section class="space-y-space-md">
+<div class="flex justify-between items-center">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Upcoming Classes</h3>
+<span class="text-label-md text-primary cursor-pointer hover:underline">View all</span>
+</div>
+<div class="space-y-space-sm">
+<!-- Class Item 1 -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-center justify-between border-l-4 border-primary">
+<div class="flex items-center space-x-space-md">
+<div class="w-10 h-10 rounded-lg bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">calculate</span>
+</div>
+<div>
+<h4 class="text-label-lg font-label-lg text-on-surface">Math 101: Calculus</h4>
+<p class="text-body-sm text-on-surface-variant">Lecture Hall 4B • Prof. Vance</p>
+</div>
+</div>
+<div class="text-right">
+<span class="text-label-md font-bold text-primary">10:00 AM</span>
+<p class="text-body-sm text-on-surface-variant">In 45 mins</p>
+</div>
+</div>
+<!-- Class Item 2 -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-center justify-between border-l-4 border-tertiary">
+<div class="flex items-center space-x-space-md">
+<div class="w-10 h-10 rounded-lg bg-tertiary-container/20 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">science</span>
+</div>
+<div>
+<h4 class="text-label-lg font-label-lg text-on-surface">Physics Lab</h4>
+<p class="text-body-sm text-on-surface-variant">Science Wing • Lab 3</p>
+</div>
+</div>
+<div class="text-right">
+<span class="text-label-md font-bold text-tertiary">2:00 PM</span>
+<p class="text-body-sm text-on-surface-variant">Today</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Tasks and Reminders -->
+<section class="space-y-space-md">
+<div class="flex justify-between items-center">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Due Today</h3>
+<span class="text-label-md text-primary cursor-pointer hover:underline">+ Add Task</span>
+</div>
+<div class="space-y-space-sm">
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-center justify-between">
+<div class="flex items-center space-x-space-md">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary bg-surface-variant" type="checkbox">
+<span class="text-body-md text-on-surface line-through opacity-75">Submit Linear Algebra Homework</span>
+</div>
+<span class="text-label-sm px-space-sm py-space-xs rounded bg-surface-variant text-on-surface-variant">Math</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-center justify-between">
+<div class="flex items-center space-x-space-md">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary bg-surface-variant" type="checkbox">
+<span class="text-body-md text-on-surface">Read Chapter 4 of Physics Text</span>
+</div>
+<span class="text-label-sm px-space-sm py-space-xs rounded bg-surface-variant text-on-surface-variant">Physics</span>
+</div>
+</div>
+</section>
+<!-- Quick Music Player Mini Card -->
+<section class="bg-surface-container rounded-xl p-space-md flex items-center justify-between shadow-lg">
+<div class="flex items-center space-x-space-md">
+<div class="w-12 h-12 rounded-lg bg-surface-variant overflow-hidden flex items-center justify-center relative">
+<img class="w-full h-full object-cover" data-alt="A cozy lofi study room illustration featuring a warm desk lamp, steaming mug, rainy window view, soft purple and indigo color grading, high detail digital artwork." src="https://lh3.googleusercontent.com/aida/ALJJyrByQETetwO7IHVRZnb0w-zlGphtnvtSJM6Hj3G-wWZ5e91_ntQUP3yswxHNb_M9oRkblzfbqZ5xVNo0xd2tNPUVEaGTgXut2FPlmEYotz3LjV3ErJh__lwtxaFCESVGJOJvoK3AVAE_trKCmWnHsH43CpfDvZ1gIen4-o3RNh1N0uVxXy5WWafs1BwXpvPv4r7p_LuYiDeSHmDuoM9THnVedL8btcWIBwnvUUthHOT8V1psMQ" data-stitch-original-src="811808f481b05a7e===../../assets/6c513053d4298b1dfcf742be1cc258a5b24e988c812efe7201e18c161eea92c0.jpg">
+</div>
+<div>
+<h4 class="text-label-lg font-label-lg text-on-surface">Lofi Study Beats</h4>
+<p class="text-body-sm text-on-surface-variant">Chillhop Music • Relax &amp; Focus</p>
+</div>
+</div>
+<div class="flex items-center space-x-space-sm">
+<button aria-label="Play music" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shadow hover:opacity-90 transition-all">
+<span class="material-symbols-outlined">play_arrow</span>
+</button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-space-sm py-space-sm bg-surface/75 dark:bg-surface/75 backdrop-blur-md shadow-lg dark:shadow-none rounded-t-3xl">
+<!-- Active: Home -->
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary-container text-on-secondary-container dark:text-on-secondary-container rounded-2xl p-space-sm transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+<span class="text-label-sm font-label-sm">Home</span>
+</a>
+<!-- Inactive Items -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-space-sm hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">timer</span>
+<span class="text-label-sm font-label-sm">Study</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-space-sm hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">headset</span>
+<span class="text-label-sm font-label-sm">Music</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-space-sm hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-label-sm font-label-sm">Planner</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-space-sm hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="text-label-sm font-label-sm">AI</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-space-sm hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-sm font-label-sm">Profile</span>
+</a>
+</nav>
+</body></html>

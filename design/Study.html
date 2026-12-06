@@ -1,0 +1,341 @@
+<html class="dark"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>STUDYVERSE - Study Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+              "primary-fixed-dim": "#c0c1ff",
+              "primary-container": "#8083ff",
+              "tertiary-fixed": "#6ffbbe",
+              "error-container": "#93000a",
+              "on-surface-variant": "#c7c4d7",
+              "on-primary": "#1000a9",
+              "on-error-container": "#ffdad6",
+              "on-primary-fixed": "#07006c",
+              "surface-bright": "#393841",
+              "inverse-surface": "#e4e1ed",
+              "surface-container-high": "#292932",
+              "tertiary-container": "#00885d",
+              "on-tertiary": "#003824",
+              "secondary-container": "#571bc1",
+              "secondary-fixed": "#e9ddff",
+              "surface-container": "#1f1f27",
+              "on-tertiary-fixed": "#002113",
+              "surface-variant": "#34343d",
+              "on-tertiary-container": "#000703",
+              "surface-container-lowest": "#0d0d15",
+              "surface": "#13131b",
+              "tertiary": "#4edea3",
+              "primary": "#c0c1ff",
+              "outline-variant": "#464554",
+              "on-surface": "#e4e1ed",
+              "outline": "#908fa0",
+              "on-error": "#690005",
+              "on-secondary-container": "#c4abff",
+              "surface-container-highest": "#34343d",
+              "inverse-primary": "#494bd6",
+              "error": "#ffb4ab",
+              "on-secondary": "#3c0091",
+              "on-tertiary-fixed-variant": "#005236",
+              "background": "#13131b",
+              "secondary": "#d0bcff",
+              "surface-container-low": "#1b1b23",
+              "surface-dim": "#13131b",
+              "tertiary-fixed-dim": "#4edea3",
+              "on-secondary-fixed-variant": "#5516be",
+              "on-primary-container": "#0d0096",
+              "on-primary-fixed-variant": "#2f2ebe",
+              "primary-fixed": "#e1e0ff",
+              "on-secondary-fixed": "#23005c",
+              "inverse-on-surface": "#303038",
+              "on-background": "#e4e1ed",
+              "secondary-fixed-dim": "#d0bcff",
+              "surface-tint": "#c0c1ff"
+            },
+            "borderRadius": {
+              "DEFAULT": "0.25rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "full": "9999px"
+            },
+            "spacing": {
+              "space-sm": "0.5rem",
+              "gutter": "1.5rem",
+              "space-xl": "2.5rem",
+              "margin": "2rem",
+              "space-md": "1rem",
+              "space-xs": "0.25rem",
+              "space-lg": "1.5rem"
+            },
+            "fontFamily": {
+              "label-sm": ["Plus Jakarta Sans"],
+              "headline-md": ["Plus Jakarta Sans"],
+              "label-lg": ["Plus Jakarta Sans"],
+              "body-sm": ["Plus Jakarta Sans"],
+              "headline-lg": ["Plus Jakarta Sans"],
+              "headline-lg-mobile": ["Plus Jakarta Sans"],
+              "body-lg": ["Plus Jakarta Sans"],
+              "headline-xl-mobile": ["Plus Jakarta Sans"],
+              "body-md": ["Plus Jakarta Sans"],
+              "headline-xl": ["Plus Jakarta Sans"],
+              "headline-sm": ["Plus Jakarta Sans"],
+              "label-md": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+              "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+              "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+              "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+              "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+              "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+              "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+              "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+              "headline-xl-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+              "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+              "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+              "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+              "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container pb-28">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface dark:bg-surface w-full flex justify-between items-center px-gutter py-space-md">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center text-primary overflow-hidden border border-outline-variant">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</div>
+<div>
+<h1 class="text-headline-sm font-headline-sm text-primary dark:text-primary">Study Hub</h1>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-variant transition-all">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-variant transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<main class="px-gutter pt-space-md flex flex-col gap-space-xl max-w-4xl mx-auto">
+<!-- Exam Countdown Widget -->
+<section class="bg-surface-container-low rounded-xl p-space-lg relative overflow-hidden border border-outline-variant/30 shadow-lg">
+<div class="absolute -right-10 -bottom-10 w-32 h-32 bg-secondary-container/20 rounded-full blur-2xl"></div>
+<div class="flex justify-between items-start mb-space-sm">
+<div class="flex items-center gap-2 text-secondary">
+<span class="material-symbols-outlined" data-icon="event" style="font-variation-settings: &#39;FILL&#39; 1;">event</span>
+<span class="font-label-lg text-secondary">Upcoming Exam</span>
+</div>
+<span class="bg-error-container text-on-error-container px-2.5 py-1 rounded-full font-label-sm">4 days left</span>
+</div>
+<h2 class="text-headline-md font-headline-md text-on-surface mb-space-xs">Calculus Midterm</h2>
+<p class="text-body-sm text-on-surface-variant mb-space-md">Covers limits, derivatives, and applications of integration. Room 402.</p>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 75%;"></div>
+</div>
+</section>
+<!-- Active Pomodoro Focus Timer Widget -->
+<section class="bg-surface-container rounded-xl p-space-lg flex flex-col items-center border border-outline-variant/30 shadow-lg relative">
+<div class="w-full flex justify-between items-center mb-space-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary" data-icon="timer">timer</span>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Focus Timer</h2>
+</div>
+<span class="text-tertiary-fixed-dim bg-tertiary-container/30 px-3 py-1 rounded-full font-label-sm">Deep Work</span>
+</div>
+<!-- Timer Circle -->
+<div class="relative w-48 h-48 my-space-md flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container-high fill-none" cx="96" cy="96" r="88" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary fill-none" cx="96" cy="96" r="88" stroke="currentColor" stroke-dasharray="552" stroke-dashoffset="138" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="text-headline-lg font-headline-lg text-on-surface tracking-tight">25:00</span>
+<span class="text-body-sm text-on-surface-variant">Session 1/4</span>
+</div>
+</div>
+<!-- Controls -->
+<div class="flex items-center gap-4 mt-space-sm">
+<button class="w-12 h-12 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center hover:bg-surface-variant transition-all">
+<span class="material-symbols-outlined" data-icon="restart_alt">restart_alt</span>
+</button>
+<button class="w-16 h-16 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-lg hover:scale-105 transition-all">
+<span class="material-symbols-outlined text-2xl" data-icon="play_arrow" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+</button>
+<button class="w-12 h-12 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center hover:bg-surface-variant transition-all">
+<span class="material-symbols-outlined" data-icon="skip_next">skip_next</span>
+</button>
+</div>
+</section>
+<!-- Subject-wise Organization Cards -->
+<section>
+<div class="flex justify-between items-center mb-space-md">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Subjects</h2>
+<button class="text-primary font-label-lg hover:underline">View All</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<!-- Computer Science -->
+<div class="bg-surface-container rounded-xl p-space-lg border border-outline-variant/30 hover:border-primary/50 transition-all cursor-pointer flex flex-col justify-between group">
+<div>
+<div class="flex justify-between items-start mb-space-md">
+<div class="w-12 h-12 rounded-xl bg-primary-container/20 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="code">code</span>
+</div>
+<span class="text-on-surface-variant font-label-sm">3 modules</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-space-xs group-hover:text-primary transition-colors">Computer Science</h3>
+<p class="text-body-sm text-on-surface-variant">Data Structures &amp; Algorithms</p>
+</div>
+<div class="mt-space-lg flex items-center justify-between">
+<div class="w-3/4 bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 80%;"></div>
+</div>
+<span class="font-label-sm text-primary">80%</span>
+</div>
+</div>
+<!-- Mathematics -->
+<div class="bg-surface-container rounded-xl p-space-lg border border-outline-variant/30 hover:border-primary/50 transition-all cursor-pointer flex flex-col justify-between group">
+<div>
+<div class="flex justify-between items-start mb-space-md">
+<div class="w-12 h-12 rounded-xl bg-secondary-container/20 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="functions">functions</span>
+</div>
+<span class="text-on-surface-variant font-label-sm">5 modules</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-space-xs group-hover:text-secondary transition-colors">Mathematics</h3>
+<p class="text-body-sm text-on-surface-variant">Advanced Calculus II</p>
+</div>
+<div class="mt-space-lg flex items-center justify-between">
+<div class="w-3/4 bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 60%;"></div>
+</div>
+<span class="font-label-sm text-secondary">60%</span>
+</div>
+</div>
+<!-- Physics -->
+<div class="bg-surface-container rounded-xl p-space-lg border border-outline-variant/30 hover:border-primary/50 transition-all cursor-pointer flex flex-col justify-between group">
+<div>
+<div class="flex justify-between items-start mb-space-md">
+<div class="w-12 h-12 rounded-xl bg-tertiary-container/20 text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="science">science</span>
+</div>
+<span class="text-on-surface-variant font-label-sm">2 modules</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-space-xs group-hover:text-tertiary transition-colors">Physics</h3>
+<p class="text-body-sm text-on-surface-variant">Quantum Mechanics</p>
+</div>
+<div class="mt-space-lg flex items-center justify-between">
+<div class="w-3/4 bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 45%;"></div>
+</div>
+<span class="font-label-sm text-tertiary">45%</span>
+</div>
+</div>
+<!-- Literature -->
+<div class="bg-surface-container rounded-xl p-space-lg border border-outline-variant/30 hover:border-primary/50 transition-all cursor-pointer flex flex-col justify-between group">
+<div>
+<div class="flex justify-between items-start mb-space-md">
+<div class="w-12 h-12 rounded-xl bg-error-container/20 text-error flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+</div>
+<span class="text-on-surface-variant font-label-sm">4 modules</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-space-xs group-hover:text-error transition-colors">Literature</h3>
+<p class="text-body-sm text-on-surface-variant">Modern Poetry &amp; Prose</p>
+</div>
+<div class="mt-space-lg flex items-center justify-between">
+<div class="w-3/4 bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 90%;"></div>
+</div>
+<span class="font-label-sm text-error">90%</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Upcoming Assignments and Homework Tracker -->
+<section class="bg-surface-container rounded-xl p-space-lg border border-outline-variant/30">
+<div class="flex justify-between items-center mb-space-md">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Assignments &amp; Homework</h2>
+<button class="text-primary font-label-lg hover:underline">Add New</button>
+</div>
+<div class="flex flex-col gap-space-sm">
+<!-- Task 1 -->
+<div class="flex items-center justify-between p-space-md rounded-lg bg-surface-container-low border border-outline-variant/20 hover:bg-surface-variant/50 transition-all">
+<div class="flex items-center gap-3">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary bg-surface cursor-pointer" type="checkbox">
+<div>
+<h4 class="font-body-lg text-on-surface">Binary Search Tree Implementation</h4>
+<p class="text-body-sm text-on-surface-variant">Computer Science • Due Tomorrow</p>
+</div>
+</div>
+<span class="bg-primary-container/20 text-primary px-3 py-1 rounded-full font-label-sm">Pending</span>
+</div>
+<!-- Task 2 -->
+<div class="flex items-center justify-between p-space-md rounded-lg bg-surface-container-low border border-outline-variant/20 hover:bg-surface-variant/50 transition-all">
+<div class="flex items-center gap-3">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary bg-surface cursor-pointer" type="checkbox">
+<div>
+<h4 class="font-body-lg text-on-surface">Integration Problem Set #4</h4>
+<p class="text-body-sm text-on-surface-variant">Mathematics • Due in 2 days</p>
+</div>
+</div>
+<span class="bg-secondary-container/20 text-secondary px-3 py-1 rounded-full font-label-sm">In Progress</span>
+</div>
+<!-- Task 3 -->
+<div class="flex items-center justify-between p-space-md rounded-lg bg-surface-container-low border border-outline-variant/20 hover:bg-surface-variant/50 transition-all">
+<div class="flex items-center gap-3">
+<input checked class="w-5 h-5 rounded border-outline text-tertiary focus:ring-tertiary bg-surface cursor-pointer" type="checkbox">
+<div>
+<h4 class="font-body-lg text-on-surface line-through text-on-surface-variant">Quantum Wave Function Lab Report</h4>
+<p class="text-body-sm text-on-surface-variant">Physics • Completed</p>
+</div>
+</div>
+<span class="bg-tertiary-container/20 text-tertiary px-3 py-1 rounded-full font-label-sm">Done</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-space-sm py-space-sm bg-surface/75 dark:bg-surface/75 backdrop-blur-md shadow-lg dark:shadow-none rounded-t-3xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-space-sm hover:text-on-surface dark:hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-label-sm font-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary-container text-on-secondary-container dark:text-on-secondary-container rounded-2xl p-space-sm transition-all scale-0.98" href="#">
+<span class="material-symbols-outlined" data-icon="timer">timer</span>
+<span class="text-label-sm font-label-sm mt-1">Study</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-space-sm hover:text-on-surface dark:hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="headset">headset</span>
+<span class="text-label-sm font-label-sm mt-1">Music</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-space-sm hover:text-on-surface dark:hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="text-label-sm font-label-sm mt-1">Planner</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-space-sm hover:text-on-surface dark:hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="text-label-sm font-label-sm mt-1">AI</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-space-sm hover:text-on-surface dark:hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-label-sm font-label-sm mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

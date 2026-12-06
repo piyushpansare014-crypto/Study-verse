@@ -1,0 +1,264 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>STUDYVERSE - AI Student Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed-dim": "#c0c1ff",
+            "primary-container": "#8083ff",
+            "tertiary-fixed": "#6ffbbe",
+            "error-container": "#93000a",
+            "on-surface-variant": "#c7c4d7",
+            "on-primary": "#1000a9",
+            "on-error-container": "#ffdad6",
+            "on-primary-fixed": "#07006c",
+            "surface-bright": "#393841",
+            "inverse-surface": "#e4e1ed",
+            "surface-container-high": "#292932",
+            "tertiary-container": "#00885d",
+            "on-tertiary": "#003824",
+            "secondary-container": "#571bc1",
+            "secondary-fixed": "#e9ddff",
+            "surface-container": "#1f1f27",
+            "on-tertiary-fixed": "#002113",
+            "surface-variant": "#34343d",
+            "on-tertiary-container": "#000703",
+            "surface-container-lowest": "#0d0d15",
+            "surface": "#13131b",
+            "tertiary": "#4edea3",
+            "primary": "#c0c1ff",
+            "outline-variant": "#464554",
+            "on-surface": "#e4e1ed",
+            "outline": "#908fa0",
+            "on-error": "#690005",
+            "on-secondary-container": "#c4abff",
+            "surface-container-highest": "#34343d",
+            "inverse-primary": "#494bd6",
+            "error": "#ffb4ab",
+            "on-secondary": "#3c0091",
+            "on-tertiary-fixed-variant": "#005236",
+            "background": "#13131b",
+            "secondary": "#d0bcff",
+            "surface-container-low": "#1b1b23",
+            "surface-dim": "#13131b",
+            "tertiary-fixed-dim": "#4edea3",
+            "on-secondary-fixed-variant": "#5516be",
+            "on-primary-container": "#0d0096",
+            "on-primary-fixed-variant": "#2f2ebe",
+            "primary-fixed": "#e1e0ff",
+            "on-secondary-fixed": "#23005c",
+            "inverse-on-surface": "#303038",
+            "on-background": "#e4e1ed",
+            "secondary-fixed-dim": "#d0bcff",
+            "surface-tint": "#c0c1ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "gutter": "1.5rem",
+            "space-xl": "2.5rem",
+            "margin": "2rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "headline-xl-mobile": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "headline-xl": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-xl-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container pb-28">
+<header class="bg-surface dark:bg-surface flex justify-between items-center w-full px-gutter py-space-md sticky top-0 z-40">
+<div class="flex items-center space-x-space-md">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-headline-sm shadow-sm overflow-hidden">
+<span class="material-symbols-outlined" data-icon="smart_toy" style="font-variation-settings: &#39;FILL&#39; 1;">smart_toy</span>
+</div>
+<div>
+<h1 class="text-headline-sm font-headline-sm text-primary dark:text-primary">AI Study Assistant</h1>
+<div class="flex items-center space-x-1.5 mt-0.5">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Gemini Pro • Ready</span>
+</div>
+</div>
+</div>
+<div class="flex items-center space-x-space-sm">
+<button aria-label="Clear chat" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-variant transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="refresh">refresh</span>
+</button>
+<button aria-label="Settings" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-variant transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</header>
+<main class="max-w-4xl mx-auto px-gutter py-space-md space-y-space-lg">
+<div class="flex flex-col items-center justify-center py-space-sm text-center">
+<span class="text-label-sm font-label-sm text-on-surface-variant bg-surface-container-high px-3 py-1 rounded-full">Today, 10:42 AM</span>
+</div>
+<div class="flex items-start space-x-space-md justify-end">
+<div class="bg-primary-container text-on-primary-container rounded-2xl rounded-tr-xs px-space-lg py-space-md max-w-[85%] md:max-w-[70%] shadow-sm">
+<p class="text-body-md font-body-md">Can you explain quantum superposition simply?</p>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface text-label-md shrink-0">
+        You
+      </div>
+</div>
+<div class="flex items-start space-x-space-md">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-sm" data-icon="smart_toy" style="font-variation-settings: &#39;FILL&#39; 1;">smart_toy</span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant/30 rounded-2xl rounded-tl-xs px-space-lg py-space-lg max-w-[90%] md:max-w-[80%] space-y-space-md shadow-lg">
+<p class="text-body-md font-body-md text-on-surface">
+          Think of quantum superposition like spinning a coin on a table. While it&#39;s spinning blurrily, it isn&#39;t strictly heads or tails—it&#39;s effectively <strong>both at the same time</strong> until it stops and is observed.
+        </p>
+<div class="space-y-space-sm bg-surface/50 p-space-md rounded-xl border border-outline-variant/20">
+<p class="text-label-lg font-label-lg text-secondary flex items-center gap-2">
+<span class="material-symbols-outlined text-base" data-icon="bolt" style="font-variation-settings: &#39;FILL&#39; 1;">bolt</span>
+            Key Takeaways:
+          </p>
+<ul class="list-disc list-inside space-y-1 text-body-md text-on-surface-variant pl-1">
+<li>Particles can exist in multiple states simultaneously.</li>
+<li>Measurement forces the system to collapse into a single definitive state.</li>
+<li>Fundamental principle underlying quantum computing processing power.</li>
+</ul>
+</div>
+<div class="rounded-xl overflow-hidden bg-surface-container-lowest border border-outline-variant/40">
+<div class="bg-surface-container px-4 py-2 flex items-center justify-between border-b border-outline-variant/30">
+<div class="flex items-center space-x-2">
+<span class="w-3 h-3 rounded-full bg-error inline-block"></span>
+<span class="w-3 h-3 rounded-full bg-tertiary inline-block"></span>
+<span class="w-3 h-3 rounded-full bg-primary inline-block"></span>
+<span class="text-label-sm font-label-sm text-on-surface-variant ml-2">python qubit_simulation.py</span>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface text-label-sm flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="content_copy">content_copy</span> Copy
+            </button>
+</div>
+<pre class="p-space-md overflow-x-auto text-body-sm font-mono text-tertiary-fixed-dim"><code>import numpy as np
+
+# Representing a qubit in superposition (equal probability of 0 and 1)
+alpha = 1 / np.sqrt(2)
+beta = 1 / np.sqrt(2)
+
+qubit_state = np.array([alpha, beta])
+print(&#34;Superposition State Vector:&#34;, qubit_state)
+</code></pre>
+</div>
+<div class="flex items-center justify-between pt-space-xs border-t border-outline-variant/20">
+<div class="flex items-center space-x-2">
+<button class="p-2 rounded-lg hover:bg-surface-variant text-on-surface-variant transition-colors" title="Thumbs Up">
+<span class="material-symbols-outlined text-sm" data-icon="thumb_up">thumb_up</span>
+</button>
+<button class="p-2 rounded-lg hover:bg-surface-variant text-on-surface-variant transition-colors" title="Thumbs Down">
+<span class="material-symbols-outlined text-sm" data-icon="thumb_down">thumb_down</span>
+</button>
+<button class="p-2 rounded-lg hover:bg-surface-variant text-on-surface-variant transition-colors" title="Share">
+<span class="material-symbols-outlined text-sm" data-icon="share">share</span>
+</button>
+</div>
+<span class="text-label-sm text-on-surface-variant">Generated in 0.8s</span>
+</div>
+</div>
+</div>
+</main>
+<div class="fixed bottom-20 left-0 w-full z-40 px-gutter pointer-events-none">
+<div class="max-w-4xl mx-auto flex gap-2 overflow-x-auto pb-2 scrollbar-none pointer-events-auto">
+<button class="bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-label-lg font-label-lg px-4 py-2 rounded-full border border-outline-variant/40 shrink-0 flex items-center space-x-2 shadow-sm transition-all active:scale-95">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="notes">notes</span>
+<span>Summarize my notes</span>
+</button>
+<button class="bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-label-lg font-label-lg px-4 py-2 rounded-full border border-outline-variant/40 shrink-0 flex items-center space-x-2 shadow-sm transition-all active:scale-95">
+<span class="material-symbols-outlined text-tertiary text-sm" data-icon="quiz">quiz</span>
+<span>Generate quiz questions</span>
+</button>
+<button class="bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-label-lg font-label-lg px-4 py-2 rounded-full border border-outline-variant/40 shrink-0 flex items-center space-x-2 shadow-sm transition-all active:scale-95">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="calendar_month">calendar_month</span>
+<span>Study schedule help</span>
+</button>
+</div>
+</div>
+<div class="fixed bottom-0 left-0 w-full z-30 bg-surface/90 backdrop-blur-md px-gutter py-space-sm border-t border-outline-variant/20 md:hidden">
+<div class="max-w-4xl mx-auto flex items-center space-x-space-sm">
+<button aria-label="Attach file" class="w-10 h-10 rounded-full bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant shrink-0 transition-colors">
+<span class="material-symbols-outlined" data-icon="attach_file">attach_file</span>
+</button>
+<div class="flex-1 relative flex items-center">
+<input class="w-full bg-surface-container border border-outline-variant/40 rounded-full px-4 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary" placeholder="Ask anything about your coursework..." type="text">
+</div>
+<button aria-label="Send message" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 shadow-md hover:opacity-90 transition-opacity active:scale-95">
+<span class="material-symbols-outlined text-sm" data-icon="send" style="font-variation-settings: &#39;FILL&#39; 1;">send</span>
+</button>
+</div>
+</div>
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-space-sm py-space-sm bg-surface/75 dark:bg-surface/75 backdrop-blur-md shadow-lg dark:shadow-none rounded-t-3xl md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-space-sm hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-label-sm font-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-space-sm hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="timer">timer</span>
+<span class="text-label-sm font-label-sm mt-1">Study</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-space-sm hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="headset">headset</span>
+<span class="text-label-sm font-label-sm mt-1">Music</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-space-sm hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="text-label-sm font-label-sm mt-1">Planner</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary-container text-on-secondary-container dark:text-on-secondary-container rounded-2xl p-space-sm transition-all duration-200 scale-0.98" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy" style="font-variation-settings: &#39;FILL&#39; 1;">smart_toy</span>
+<span class="text-label-sm font-label-sm mt-1">AI</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-space-sm hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-label-sm font-label-sm mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

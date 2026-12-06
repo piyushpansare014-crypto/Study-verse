@@ -1,0 +1,316 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>STUDYVERSE - Daily Planner</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+              "primary-fixed-dim": "#c0c1ff",
+              "primary-container": "#8083ff",
+              "tertiary-fixed": "#6ffbbe",
+              "error-container": "#93000a",
+              "on-surface-variant": "#c7c4d7",
+              "on-primary": "#1000a9",
+              "on-error-container": "#ffdad6",
+              "on-primary-fixed": "#07006c",
+              "surface-bright": "#393841",
+              "inverse-surface": "#e4e1ed",
+              "surface-container-high": "#292932",
+              "tertiary-container": "#00885d",
+              "on-tertiary": "#003824",
+              "secondary-container": "#571bc1",
+              "secondary-fixed": "#e9ddff",
+              "surface-container": "#1f1f27",
+              "on-tertiary-fixed": "#002113",
+              "surface-variant": "#34343d",
+              "on-tertiary-container": "#000703",
+              "surface-container-lowest": "#0d0d15",
+              "surface": "#13131b",
+              "tertiary": "#4edea3",
+              "primary": "#c0c1ff",
+              "outline-variant": "#464554",
+              "on-surface": "#e4e1ed",
+              "outline": "#908fa0",
+              "on-error": "#690005",
+              "on-secondary-container": "#c4abff",
+              "surface-container-highest": "#34343d",
+              "inverse-primary": "#494bd6",
+              "error": "#ffb4ab",
+              "on-secondary": "#3c0091",
+              "on-tertiary-fixed-variant": "#005236",
+              "background": "#13131b",
+              "secondary": "#d0bcff",
+              "surface-container-low": "#1b1b23",
+              "surface-dim": "#13131b",
+              "tertiary-fixed-dim": "#4edea3",
+              "on-secondary-fixed-variant": "#5516be",
+              "on-primary-container": "#0d0096",
+              "on-primary-fixed-variant": "#2f2ebe",
+              "primary-fixed": "#e1e0ff",
+              "on-secondary-fixed": "#23005c",
+              "inverse-on-surface": "#303038",
+              "on-background": "#e4e1ed",
+              "secondary-fixed-dim": "#d0bcff",
+              "surface-tint": "#c0c1ff"
+            },
+            "borderRadius": {
+              "DEFAULT": "0.25rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "full": "9999px"
+            },
+            "spacing": {
+              "space-sm": "0.5rem",
+              "gutter": "1.5rem",
+              "space-xl": "2.5rem",
+              "margin": "2rem",
+              "space-md": "1rem",
+              "space-xs": "0.25rem",
+              "space-lg": "1.5rem"
+            },
+            "fontFamily": {
+              "label-sm": ["Plus Jakarta Sans"],
+              "headline-md": ["Plus Jakarta Sans"],
+              "label-lg": ["Plus Jakarta Sans"],
+              "body-sm": ["Plus Jakarta Sans"],
+              "headline-lg": ["Plus Jakarta Sans"],
+              "headline-lg-mobile": ["Plus Jakarta Sans"],
+              "body-lg": ["Plus Jakarta Sans"],
+              "headline-xl-mobile": ["Plus Jakarta Sans"],
+              "body-md": ["Plus Jakarta Sans"],
+              "headline-xl": ["Plus Jakarta Sans"],
+              "headline-sm": ["Plus Jakarta Sans"],
+              "label-md": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+              "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+              "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+              "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+              "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+              "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+              "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+              "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+              "headline-xl-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+              "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+              "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+              "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+              "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md antialiased pb-24">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface w-full sticky top-0 z-40">
+<div class="flex justify-between items-center w-full px-gutter py-space-md">
+<div class="flex items-center space-x-space-md">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-primary">person</span>
+</div>
+<div>
+<h1 class="text-headline-sm font-headline-sm font-bold text-primary dark:text-primary">Daily Planner</h1>
+<p class="text-body-sm text-on-surface-variant">Thursday, Oct 24</p>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-variant text-on-surface-variant hover:text-on-surface transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<main class="px-gutter py-space-md space-y-space-lg max-w-2xl mx-auto">
+<!-- Calendar Strip -->
+<section class="bg-surface-container-low rounded-xl p-space-md shadow-lg">
+<div class="flex justify-between items-center mb-space-sm">
+<span class="text-label-lg font-label-lg text-on-surface font-semibold">October 2024</span>
+<div class="flex space-x-space-xs">
+<button class="p-1 rounded hover:bg-surface-variant text-on-surface-variant"><span class="material-symbols-outlined text-sm">chevron_left</span></button>
+<button class="p-1 rounded hover:bg-surface-variant text-on-surface-variant"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+</div>
+<div class="grid grid-cols-7 gap-2 text-center">
+<div class="flex flex-col items-center p-2 rounded-xl text-on-surface-variant">
+<span class="text-label-sm">M</span>
+<span class="text-body-sm font-medium mt-1">21</span>
+</div>
+<div class="flex flex-col items-center p-2 rounded-xl text-on-surface-variant">
+<span class="text-label-sm">T</span>
+<span class="text-body-sm font-medium mt-1">22</span>
+</div>
+<div class="flex flex-col items-center p-2 rounded-xl text-on-surface-variant">
+<span class="text-label-sm">W</span>
+<span class="text-body-sm font-medium mt-1">23</span>
+</div>
+<div class="flex flex-col items-center p-2 rounded-xl bg-secondary-container text-on-secondary-container">
+<span class="text-label-sm font-bold">T</span>
+<span class="text-body-sm font-bold mt-1">24</span>
+</div>
+<div class="flex flex-col items-center p-2 rounded-xl text-on-surface-variant">
+<span class="text-label-sm">F</span>
+<span class="text-body-sm font-medium mt-1">25</span>
+</div>
+<div class="flex flex-col items-center p-2 rounded-xl text-on-surface-variant">
+<span class="text-label-sm">S</span>
+<span class="text-body-sm font-medium mt-1">26</span>
+</div>
+<div class="flex flex-col items-center p-2 rounded-xl text-on-surface-variant">
+<span class="text-label-sm">S</span>
+<span class="text-body-sm font-medium mt-1">27</span>
+</div>
+</div>
+</section>
+<!-- Daily To-Do List -->
+<section class="bg-surface-container-low rounded-xl p-space-lg shadow-lg space-y-space-md">
+<div class="flex justify-between items-center">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Tasks for Today</h2>
+<button class="bg-primary-container text-on-primary-container text-label-lg font-label-lg px-space-md py-space-xs rounded-lg flex items-center space-x-space-xs hover:opacity-90 transition-all">
+<span class="material-symbols-outlined text-sm">add</span>
+<span>Add Task</span>
+</button>
+</div>
+<div class="space-y-space-sm">
+<!-- Task 1 -->
+<div class="flex items-center justify-between p-space-md bg-surface-container rounded-lg border border-outline-variant/30 hover:border-primary-container transition-all">
+<div class="flex items-center space-x-space-md">
+<input checked class="w-5 h-5 rounded bg-surface-variant border-outline text-secondary focus:ring-secondary" type="checkbox">
+<div>
+<p class="text-body-md font-medium text-on-surface line-through opacity-70">Complete Quantum Physics Problem Set</p>
+<div class="flex items-center space-x-space-xs mt-1">
+<span class="bg-primary-container/20 text-primary text-label-sm px-2 py-0.5 rounded-full">Academics</span>
+<span class="bg-error/20 text-error text-label-sm px-2 py-0.5 rounded-full font-bold">High Priority</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</div>
+<!-- Task 2 -->
+<div class="flex items-center justify-between p-space-md bg-surface-container rounded-lg border border-outline-variant/30 hover:border-primary-container transition-all">
+<div class="flex items-center space-x-space-md">
+<input class="w-5 h-5 rounded bg-surface-variant border-outline text-secondary focus:ring-secondary" type="checkbox">
+<div>
+<p class="text-body-md font-medium text-on-surface">Draft Research Paper Outline</p>
+<div class="flex items-center space-x-space-xs mt-1">
+<span class="bg-tertiary-container/30 text-tertiary text-label-sm px-2 py-0.5 rounded-full">Study</span>
+<span class="bg-secondary-container/30 text-secondary text-label-sm px-2 py-0.5 rounded-full">Medium</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</div>
+<!-- Task 3 -->
+<div class="flex items-center justify-between p-space-md bg-surface-container rounded-lg border border-outline-variant/30 hover:border-primary-container transition-all">
+<div class="flex items-center space-x-space-md">
+<input class="w-5 h-5 rounded bg-surface-variant border-outline text-secondary focus:ring-secondary" type="checkbox">
+<div>
+<p class="text-body-md font-medium text-on-surface">Review Literature Notes for Seminar</p>
+<div class="flex items-center space-x-space-xs mt-1">
+<span class="bg-primary-container/20 text-primary text-label-sm px-2 py-0.5 rounded-full">Academics</span>
+<span class="bg-surface-variant text-on-surface-variant text-label-sm px-2 py-0.5 rounded-full">Low</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</div>
+</div>
+</section>
+<!-- Habit Tracker Widget -->
+<section class="bg-surface-container-low rounded-xl p-space-lg shadow-lg space-y-space-md">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Daily Habits</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Hydration -->
+<div class="bg-surface-container p-space-md rounded-xl flex flex-col justify-between space-y-space-sm">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-tertiary">water_drop</span>
+<span class="text-label-lg font-bold text-tertiary">6/8</span>
+</div>
+<div>
+<p class="text-body-md font-medium text-on-surface">Hydration</p>
+<p class="text-body-sm text-on-surface-variant">Glasses of water</p>
+</div>
+<div class="w-full bg-surface-variant h-2 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full w-3/4"></div>
+</div>
+</div>
+<!-- Sleep -->
+<div class="bg-surface-container p-space-md rounded-xl flex flex-col justify-between space-y-space-sm">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-secondary">bedtime</span>
+<span class="text-label-lg font-bold text-secondary">7.5 hrs</span>
+</div>
+<div>
+<p class="text-body-md font-medium text-on-surface">Sleep</p>
+<p class="text-body-sm text-on-surface-variant">Goal: 8.0 hrs</p>
+</div>
+<div class="w-full bg-surface-variant h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-11/12"></div>
+</div>
+</div>
+<!-- Morning Workout -->
+<div class="bg-surface-container p-space-md rounded-xl flex flex-col justify-between space-y-space-sm">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-tertiary">fitness_center</span>
+<span class="material-symbols-outlined text-tertiary text-lg font-bold">check_circle</span>
+</div>
+<div>
+<p class="text-body-md font-medium text-on-surface">Morning Workout</p>
+<p class="text-body-sm text-tertiary font-medium">Completed</p>
+</div>
+<div class="w-full bg-surface-variant h-2 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full w-full"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Expense Manager Summary -->
+<section class="bg-surface-container-low rounded-xl p-space-lg shadow-lg flex items-center justify-between">
+<div class="space-y-space-xs">
+<span class="text-label-md text-on-surface-variant uppercase tracking-wider">Expense Summary</span>
+<p class="text-headline-sm font-headline-sm text-on-surface">$45 spent this week</p>
+<p class="text-body-sm text-on-surface-variant">Allocated mostly on books &amp; coffee</p>
+</div>
+<div class="w-12 h-12 rounded-full bg-secondary-container/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">payments</span>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-space-sm py-space-sm bg-surface/75 dark:bg-surface/75 backdrop-blur-md shadow-lg dark:shadow-none rounded-t-3xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-space-sm hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-sm font-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-space-sm hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined">timer</span>
+<span class="text-label-sm font-label-sm mt-1">Study</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-space-sm hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined">headset</span>
+<span class="text-label-sm font-label-sm mt-1">Music</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary-container text-on-secondary-container dark:text-on-secondary-container rounded-2xl p-space-sm transition-all" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-label-sm font-label-sm mt-1">Planner</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-space-sm hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="text-label-sm font-label-sm mt-1">AI</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-space-sm hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-sm font-label-sm mt-1">Profile</span>
+</a>
+</nav>
+</body></html>
